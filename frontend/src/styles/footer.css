@@ -1,0 +1,160 @@
+
+/* =================================
+   NEXORA FOOTER
+================================= */
+
+.nexora-footer {
+  background: #080D18;
+  border-top: 1px solid rgba(96, 165, 250, 0.15);
+  margin-top: 80px;
+  padding: 65px 6% 20px;
+  color: #F1F5F9;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 45px;
+}
+
+/* BRAND */
+
+.footer-logo {
+  color: #F1F5F9;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #60A5FA;
+}
+
+.footer-brand p {
+  max-width: 280px;
+  color: #94A3B8;
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.footer-tagline {
+  color: #60A5FA;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* COLUMNS */
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-column h3 {
+  color: #F1F5F9;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.footer-column a {
+  color: #94A3B8;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #60A5FA;
+  transform: translateX(4px);
+}
+
+.footer-developer-text {
+  color: #94A3B8;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.footer-column .footer-developer-link {
+  color: #60A5FA;
+  font-weight: 700;
+}
+
+/* BOTTOM */
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 55px auto 0;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  color: #64748B;
+  font-size: 12px;
+  margin: 0;
+}
+
+.footer-credit {
+  color: #94A3B8;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-credit span {
+  display: inline-block;
+  margin: 0 3px;
+}
+
+.footer-credit strong {
+  color: #60A5FA;
+}
+
+.footer-credit:hover {
+  color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+  .nexora-footer {
+    padding: 45px 6% 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

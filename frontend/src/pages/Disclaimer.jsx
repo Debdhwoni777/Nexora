@@ -1,46 +1,118 @@
-import React from 'react';
 
-const textualStyle = {
-  maxWidth: '900px',
-  margin: '0 auto',
-  padding: '40px',
-  background: '#18181b',
-  borderRadius: '16px',
-  border: '1px solid rgba(255, 255, 255, 0.05)',
-  lineHeight: '1.8',
-  color: '#a1a1aa'
-};
+import React from 'react';
+import '../styles/disclaimer.css';
+
+const disclaimerSections = [
+  {
+    number: '01',
+    title: 'Accuracy of Information',
+    content:
+      'Product descriptions, images, prices, availability, and other information displayed on Nexora may be provided for demonstration purposes. Some products or images may be sample or placeholder content and may not represent actual products available for purchase. We make reasonable efforts to keep displayed information accurate and updated.'
+  },
+  {
+    number: '02',
+    title: 'Payment Processing',
+    content:
+      'Payment functionality may operate in a testing or sandbox environment during development. Test transactions do not represent actual purchases or financial deductions. If live payment processing is enabled, transactions will be subject to the payment provider’s terms, conditions, and applicable policies.'
+  },
+  {
+    number: '03',
+    title: 'External Links',
+    content:
+      'Nexora may contain links to external websites or third-party services. These websites are not controlled by Nexora. We are not responsible for their content, availability, privacy practices, or services. Please review their respective terms and policies before using them.'
+  },
+  {
+    number: '04',
+    title: 'Limitation of Responsibility',
+    content:
+      'To the extent permitted by applicable law, Nexora is not responsible for losses resulting from reliance on demonstration content, temporary service interruptions, or third-party website content. Nothing in this disclaimer excludes rights or protections that cannot legally be excluded.'
+  },
+  {
+    number: '05',
+    title: 'Updates to This Disclaimer',
+    content:
+      'We may update this disclaimer when the website, its features, or applicable requirements change. Any updated version will be published on this page. We recommend reviewing this page periodically.'
+  }
+];
 
 const Disclaimer = () => {
   return (
-    <div style={textualStyle}>
-      <h2 style={{ color: '#fff', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '15px' }}>
-        Legal & Site Disclaimer
-      </h2>
-      
-      <p style={{ marginBottom: '20px' }}>
-        The data, interfaces, and graphical components represented across the ShopNest domain strictly act uniquely as an educational development platform. This codebase models rigorous application structures and architectures for purely demonstrative, portfolio-oriented engineering usage.
-      </p>
+    <main className="disclaimer-page">
+      <section className="disclaimer-container">
 
-      <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>1. Accuracy of Materials</h4>
-      <p style={{ marginBottom: '15px' }}>
-        The materials spanning the ShopNest interface may heavily include dynamic technical, typographical, or dummy photographic elements. Product matrices mapped in the DB pipeline do absolutely not correlate to strictly real physical outputs and are safely populated via generic Unsplash imagery protocols.
-      </p>
+        <header className="disclaimer-header">
+          <span className="disclaimer-eyebrow">
+            NEXORA INFORMATION
+          </span>
 
-      <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>2. Payment Processing Restrictions</h4>
-      <p style={{ marginBottom: '15px' }}>
-        No authentic financial variables are handled natively within this environment. All payment endpoints forcefully bind exclusively to external testing-based networks (Sandbox Razorpay environments). No exact deductibles exist.
-      </p>
+          <h1>Legal & Site Disclaimer</h1>
 
-      <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>3. External Binding Links</h4>
-      <p style={{ marginBottom: '15px' }}>
-        ShopNest operates completely independent domains and takes strictly zero absolute parameter responsibility over the specific contents or behaviors populated via external routing anchors generated implicitly by third-party configurations. 
-      </p>
+          <p>
+            Important information about the content, services,
+            functionality, and limitations of the Nexora platform.
+          </p>
 
-      <p style={{ marginTop: '30px', fontStyle: 'italic', fontSize: '0.9rem' }}>
-        By interacting natively within this codebase, you unconditionally signal acceptance bounded by these parameters efficiently.
-      </p>
-    </div>
+          <div className="disclaimer-notice">
+            <span className="notice-icon">ⓘ</span>
+
+            <div>
+              <strong>Important Notice</strong>
+              <span>
+                Please read this disclaimer carefully before
+                using the Nexora website.
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <section className="disclaimer-content">
+          <h2>General Disclaimer</h2>
+
+          <p className="disclaimer-intro">
+            Nexora is an e-commerce web application project.
+            Certain features, product listings, images, and
+            functionalities may be included for development,
+            testing, or demonstration purposes. Information
+            displayed on the platform should be interpreted
+            according to the actual availability and status
+            of each service.
+          </p>
+
+          <div className="disclaimer-sections">
+            {disclaimerSections.map((section) => (
+              <article
+                className="disclaimer-section"
+                key={section.number}
+              >
+                <div className="disclaimer-number">
+                  {section.number}
+                </div>
+
+                <div className="disclaimer-section-details">
+                  <h3>{section.title}</h3>
+                  <p>{section.content}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="disclaimer-footer">
+          <div>
+            <h3>Have Questions?</h3>
+            <p>
+              If you need clarification about this disclaimer
+              or the Nexora platform, please contact our team.
+            </p>
+          </div>
+
+          <a href="/contact" className="disclaimer-contact-btn">
+            Contact Support <span>→</span>
+          </a>
+        </footer>
+
+      </section>
+    </main>
   );
 };
 

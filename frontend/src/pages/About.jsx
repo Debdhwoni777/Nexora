@@ -1,53 +1,157 @@
+
 import React from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/about.css';
 
 const About = () => {
-  const containerStyle = {
-    maxWidth: '900px',
-    margin: '0 auto',
-    padding: '40px',
-    background: '#18181b',
-    borderRadius: '16px',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
-    boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
-    textAlign: 'center'
-  };
-
-  const socialBtnStyle = {
-    display: 'inline-block',
-    margin: '10px',
-    padding: '10px 20px',
-    background: '#27272a',
-    color: '#fff',
-    borderRadius: '8px',
-    textDecoration: 'none',
-    transition: 'all 0.3s ease',
-    border: '1px solid rgba(255, 255, 255, 0.1)'
-  };
+  const features = [
+    {
+      icon: '⚡',
+      title: 'Quality Products',
+      description:
+        'Discover carefully selected electronics and accessories for your everyday needs.'
+    },
+    {
+      icon: '🛡️',
+      title: 'Secure Shopping',
+      description:
+        'Enjoy a smooth shopping experience with a focus on security and reliability.'
+    },
+    {
+      icon: '🚀',
+      title: 'Modern Experience',
+      description:
+        'Explore a clean, modern and user-friendly platform built for convenience.'
+    },
+    {
+      icon: '💬',
+      title: 'Customer Support',
+      description:
+        'We value our customers and aim to make every shopping experience better.'
+    }
+  ];
 
   return (
-    <div style={containerStyle}>
-      <img
-        src="/dp.jpg"
-        alt="@theshivanshvasu"
-        style={{ width: '180px', height: '180px', borderRadius: '50%', objectFit: 'cover', border: '4px solid #f97316', marginBottom: '20px', boxShadow: '0 4px 20px rgba(249, 115, 22, 0.4)' }}
-      />
-      <h2 style={{ fontSize: '2.5rem', marginBottom: '10px', color: '#fff' }}>About Me</h2>
-      <h3 style={{ fontSize: '1.5rem', color: '#f97316', marginBottom: '15px' }}>Shivansh Vasu (@theshivanshvasu)</h3>
+    <main className="about-page">
+      <section className="about-hero">
+        <div className="about-glow about-glow-one" />
+        <div className="about-glow about-glow-two" />
 
-      <p style={{ color: '#a1a1aa', fontSize: '1.2rem', lineHeight: '1.8', maxWidth: '600px', margin: '0 auto 30px auto' }}>
-        <strong>Join the community and grow together!</strong> Welcome to my platform where we build, deploy, and scale highly engineered systems.
-      </p>
+        <div className="about-hero-content">
+          <span className="about-badge">
+            ABOUT NEXORA
+          </span>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '20px' }}>
-        <a href="https://theshivanshvasu.com" target="_blank" rel="noreferrer" style={socialBtnStyle}>🌐 Website</a>
-        <a href="https://youtube.com/@shivanshvasu" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(239, 68, 68, 0.2)', borderColor: '#ef4444', color: '#ef4444' }}>📺 YouTube</a>
-        <a href="https://instagram.com/theshivanshvasuofficial" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(236, 72, 153, 0.2)', borderColor: '#ec4899', color: '#ec4899' }}>📸 Instagram</a>
-        <a href="https://www.linkedin.com/in/theshivanshvasu" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(59, 130, 246, 0.2)', borderColor: '#3b82f6', color: '#3b82f6' }}>💼 LinkedIn</a>
-        <a href="https://x.com/theshivanshvasu" target="_blank" rel="noreferrer" style={socialBtnStyle}>✖️ X (Twitter)</a>
-        <a href="https://whatsapp.com/channel/0029VbAWGE5ICVfcjjKTAS0B" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(16, 185, 129, 0.2)', borderColor: '#10b981', color: '#10b981' }}>💬 WhatsApp</a>
-        <a href="https://linktr.ee/shivanshvasu" target="_blank" rel="noreferrer" style={socialBtnStyle}>🔗 Linktree</a>
-      </div>
-    </div>
+          <h1>
+            Technology for
+            <span> Everyday Life.</span>
+          </h1>
+
+          <p>
+            Welcome to Nexora — your destination for electronics,
+            technology and everyday digital essentials.
+            We aim to make discovering and shopping for technology
+            simple, convenient and enjoyable.
+          </p>
+
+          <div className="about-hero-actions">
+            <Link to="/shop" className="about-primary-btn">
+              Explore Products →
+            </Link>
+
+            <Link to="/" className="about-secondary-btn">
+              Back to Home
+            </Link>
+          </div>
+        </div>
+
+        <div className="about-hero-visual">
+          <div className="about-visual-card">
+            <div className="about-visual-icon">N</div>
+            <h2>NEXORA</h2>
+            <p>Explore. Discover. Experience.</p>
+            <div className="about-visual-line" />
+            <span>YOUR TECH DESTINATION</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-story">
+        <div className="about-section-heading">
+          <span>OUR STORY</span>
+          <h2>More Than Just Shopping</h2>
+        </div>
+
+        <p>
+          Nexora is an e-commerce platform focused on electronics
+          and technology products. Our goal is to bring products
+          and customers together through a simple and accessible
+          online shopping experience.
+        </p>
+
+        <p>
+          From exploring products to placing an order, we want
+          every step to feel straightforward, reliable and
+          convenient.
+        </p>
+      </section>
+
+      <section className="about-mission">
+        <div className="about-mission-content">
+          <span>OUR MISSION</span>
+          <h2>
+            Making Technology
+            <span> Accessible to Everyone.</span>
+          </h2>
+          <p>
+            Our mission is to create a convenient online destination
+            where people can explore technology products with
+            confidence and ease.
+          </p>
+        </div>
+      </section>
+
+      <section className="about-features">
+        <div className="about-section-heading">
+          <span>WHY NEXORA</span>
+          <h2>What We Focus On</h2>
+          <p>
+            The principles behind our shopping experience.
+          </p>
+        </div>
+
+        <div className="about-feature-grid">
+          {features.map((feature, index) => (
+            <article className="about-feature-card" key={index}>
+              <div className="about-feature-icon">
+                {feature.icon}
+              </div>
+
+              <h3>{feature.title}</h3>
+
+              <p>{feature.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-cta">
+        <span>DISCOVER NEXORA</span>
+
+        <h2>
+          Ready to Explore
+          <span> What's Next?</span>
+        </h2>
+
+        <p>
+          Find your next favourite tech product with Nexora.
+        </p>
+
+        <Link to="/shop" className="about-primary-btn">
+          Start Shopping →
+        </Link>
+      </section>
+    </main>
   );
 };
 

@@ -1,0 +1,256 @@
+/* Admin Orders */
+
+.admin-orders-page {
+  width: min(1200px, 94%);
+  margin: 40px auto;
+  color: #f1f5f9;
+}
+
+.admin-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-section-label {
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-orders-header h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.admin-orders-header p {
+  color: #94a3b8;
+}
+
+.admin-refresh-btn {
+  padding: 12px 20px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111c30;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-orders-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.admin-summary-card {
+  padding: 22px;
+  background: #111c30;
+  border: 1px solid #263449;
+  border-radius: 12px;
+}
+
+.admin-summary-card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.admin-summary-card h2 {
+  margin-top: 12px;
+  font-size: 28px;
+}
+
+.admin-orders-table-container {
+  background: #111c30;
+  border: 1px solid #263449;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.admin-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+  border-bottom: 1px solid #263449;
+}
+
+.admin-table-heading span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.admin-orders-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.admin-orders-table th {
+  padding: 16px;
+  background: #0b1425;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: left;
+  letter-spacing: 1px;
+}
+
+.admin-orders-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid #263449;
+  font-size: 13px;
+}
+
+.admin-orders-table tbody tr:hover {
+  background: #17243a;
+}
+
+.admin-order-id {
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+.admin-customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-customer-info small {
+  color: #94a3b8;
+}
+
+.admin-order-amount {
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.admin-order-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-status-pending {
+  background: #422006;
+  color: #fbbf24;
+}
+
+.admin-status-shipped {
+  background: #172554;
+  color: #60a5fa;
+}
+
+.admin-status-delivered {
+  background: #052e16;
+  color: #4ade80;
+}
+
+.admin-order-status-select {
+  padding: 9px;
+  background: #080d18;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  color: #f1f5f9;
+  outline: none;
+  cursor: pointer;
+}
+
+.admin-order-status-select:focus {
+  border-color: #3b82f6;
+}
+
+.admin-order-status-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-updating-text {
+  display: block;
+  margin-top: 5px;
+  color: #60a5fa;
+}
+
+.admin-orders-loading,
+.admin-orders-empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.admin-orders-spinner {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 15px;
+  border: 3px solid #334155;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: adminOrderSpin 0.8s linear infinite;
+}
+
+@keyframes adminOrderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-orders-error,
+.admin-orders-success {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+}
+
+.admin-orders-error {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+.admin-orders-success {
+  background: #052e16;
+  color: #86efac;
+}
+
+@media (max-width: 768px) {
+  .admin-orders-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-orders-header h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-orders-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-orders-summary {
+    gap: 10px;
+  }
+
+  .admin-summary-card {
+    padding: 15px;
+  }
+
+  .admin-summary-card h2 {
+    font-size: 23px;
+  }
+}

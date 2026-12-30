@@ -1,0 +1,288 @@
+
+.nx404,
+.nx404 * {
+  box-sizing: border-box;
+}
+
+.nx404 {
+  min-height: 75vh;
+  padding: 35px 7%;
+  background: #080d18;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.nx404-top,
+.nx404-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.nx404-top {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #263247;
+}
+
+.nx404-logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.nx404-logo span {
+  color: #3b82f6;
+}
+
+.nx404-index,
+.nx404-bottom span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #718096;
+}
+
+.nx404-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  padding: 55px 0;
+}
+
+/* ARTWORK */
+
+.nx404-art {
+  min-width: 0;
+  position: relative;
+  padding: 25px 0;
+}
+
+.nx404-art-label {
+  color: #60a5fa;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.nx404-art-number {
+  display: flex;
+  align-items: center;
+  font-size: clamp(130px, 20vw, 260px);
+  font-weight: 900;
+  letter-spacing: -18px;
+  line-height: 0.95;
+  color: #e2e8f0;
+}
+
+.nx404-art-number span:first-child {
+  color: #2563eb;
+}
+
+.nx404-zero {
+  color: transparent;
+  -webkit-text-stroke: 2px #60a5fa;
+}
+
+.nx404-art-line {
+  width: 75%;
+  height: 1px;
+  background: #334155;
+  margin-top: 28px;
+}
+
+.nx404-coordinates {
+  display: flex;
+  gap: 25px;
+  margin-top: 14px;
+}
+
+.nx404-coordinates span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.nx404-square {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  right: 5%;
+  top: 10%;
+  border: 1px solid #2563eb;
+  transform: rotate(45deg);
+  opacity: 0.55;
+}
+
+/* MESSAGE */
+
+.nx404-message {
+  max-width: 440px;
+}
+
+.nx404-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #60a5fa;
+  margin-bottom: 22px;
+}
+
+.nx404-message h1 {
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+
+.nx404-message h1 span {
+  color: #60a5fa;
+}
+
+.nx404-message p {
+  max-width: 370px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ACTIONS */
+
+.nx404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.nx404-primary,
+.nx404-secondary {
+  min-height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: 0.2s ease;
+}
+
+.nx404-primary {
+  color: #fff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.nx404-primary:hover {
+  color: white;
+  background: #1d4ed8;
+}
+
+.nx404-primary span {
+  font-size: 16px;
+}
+
+.nx404-secondary {
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  background: transparent;
+}
+
+.nx404-secondary:hover {
+  color: #fff;
+  border-color: #60a5fa;
+}
+
+.nx404-back {
+  display: block;
+  margin-top: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #64748b;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nx404-back:hover {
+  color: #60a5fa;
+}
+
+/* BOTTOM */
+
+.nx404-bottom {
+  border-top: 1px solid #263247;
+  padding-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .nx404-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 50px 0;
+  }
+
+  .nx404-art {
+    max-width: 650px;
+  }
+
+  .nx404-message {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 500px) {
+  .nx404 {
+    min-height: 70vh;
+    padding: 25px 6%;
+  }
+
+  .nx404-index {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .nx404-art-number {
+    font-size: 125px;
+    letter-spacing: -9px;
+  }
+
+  .nx404-art-label {
+    font-size: 8px;
+  }
+
+  .nx404-message h1 {
+    font-size: 39px;
+  }
+
+  .nx404-message p {
+    font-size: 13px;
+  }
+
+  .nx404-square {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nx404-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

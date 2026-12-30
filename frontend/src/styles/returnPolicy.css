@@ -1,0 +1,233 @@
+
+.return-policy-page {
+  min-height: 100vh;
+  padding: 70px 20px;
+  background: #080d18;
+  color: #f1f5f9;
+}
+
+.return-policy-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #111c30;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.return-policy-header {
+  padding: 55px 55px 35px;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(37, 99, 235, 0.2),
+      transparent 35%
+    ),
+    #111c30;
+}
+
+.return-policy-eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.return-policy-header h1 {
+  margin: 0 0 15px;
+  color: #f8fafc;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.return-policy-header > p {
+  max-width: 650px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.return-policy-highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 14px;
+}
+
+.highlight-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.18);
+  border-radius: 12px;
+  font-size: 25px;
+}
+
+.return-policy-highlight strong,
+.return-policy-highlight span {
+  display: block;
+}
+
+.return-policy-highlight strong {
+  margin-bottom: 5px;
+  color: #f1f5f9;
+  font-size: 15px;
+}
+
+.return-policy-highlight div > span {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.return-policy-content {
+  padding: 40px 55px;
+}
+
+.return-policy-content > h2 {
+  margin: 0 0 14px;
+  color: #f8fafc;
+  font-size: 23px;
+}
+
+.return-policy-intro {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.policy-sections {
+  display: grid;
+  gap: 0;
+  margin-top: 25px;
+}
+
+.policy-section {
+  display: flex;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.policy-number {
+  display: grid;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.13);
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.policy-section-details h3 {
+  margin: 2px 0 10px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.policy-section-details p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.return-policy-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin: 0 55px 45px;
+  padding: 25px;
+  background: #0b1425;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 15px;
+}
+
+.return-policy-footer h3 {
+  margin: 0 0 8px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.return-policy-footer p {
+  max-width: 500px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.return-contact-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 19px;
+  color: #fff;
+  background: #2563eb;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.return-contact-btn:hover {
+  color: #fff;
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .return-policy-page {
+    padding: 30px 12px;
+  }
+
+  .return-policy-header {
+    padding: 35px 22px 25px;
+  }
+
+  .return-policy-content {
+    padding: 30px 22px;
+  }
+
+  .return-policy-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 22px 25px;
+    padding: 20px;
+  }
+
+  .return-contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .policy-section {
+    gap: 13px;
+  }
+
+  .policy-number {
+    width: 36px;
+    height: 36px;
+  }
+}

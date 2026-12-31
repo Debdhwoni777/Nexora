@@ -1,3 +1,4 @@
+
 const express = require("express");
 const multer = require("multer");
 
@@ -15,8 +16,10 @@ const { admin } = require("../middleware/adminMiddleware");
 const router = express.Router();
 
 // Multer Configuration
+// Memory storage avoids writing uploaded files
+// to Vercel's read-only filesystem.
 const upload = multer({
-  dest: "uploads/",
+  storage: multer.memoryStorage(),
 
   // Maximum image size: 5 MB
   limits: {
@@ -26,13 +29,19 @@ const upload = multer({
 
   // Allowed image types
   fileFilter: (req, file, cb) => {
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
 
     if (allowedTypes.includes(file.mimetype)) {
       return cb(null, true);
     }
 
-    const error = new Error("Only JPG, PNG and WEBP images are allowed.");
+    const error = new Error(
+      "Only JPG, PNG and WEBP images are allowed."
+    );
 
     error.statusCode = 400;
 
@@ -67,7 +76,9 @@ router.route("/").get(getProducts);
 router.route("/:id").get(getProductById);
 
 // Admin Protected Routes
-router.route("/").post(protect, admin, uploadImage, createProduct);
+router
+  .route("/")
+  .post(protect, admin, uploadImage, createProduct);
 
 router
   .route("/:id")

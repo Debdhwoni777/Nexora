@@ -3,6 +3,44 @@ const mongoose = require('mongoose');
 const Product = require('../models/Product');
 const cloudinary = require('../config/cloudinary');
 
+// ==========================================
+// CLOUDINARY IMAGE UPLOAD HELPER
+// ==========================================
+
+const uploadImageToCloudinary = (buffer) => {
+  return new Promise((resolve, reject) => {
+    if (!Buffer.isBuffer(buffer)) {
+      return reject(new Error('Invalid image buffer.'));
+    }
+
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        resource_type: 'image',
+        folder: 'nexora/products'
+      },
+      (error, result) => {
+        if (error) {
+          return reject(error);
+        }
+
+        if (!result || !result.secure_url) {
+          return reject(
+            new Error('Cloudinary image upload failed.')
+          );
+        }
+
+        resolve(result);
+      }
+    );
+
+    uploadStream.end(buffer);
+  });
+};
+
+// ==========================================
+// VALIDATION HELPERS
+// ==========================================
+
 // Validate MongoDB Product ID
 const validateProductId = (id) => {
   return mongoose.isValidObjectId(id);
@@ -23,10 +61,14 @@ const validateGSTRate = (rate) => {
   return numericRate;
 };
 
+// ==========================================
 // GET ALL PRODUCTS
+// ==========================================
+
 const getProducts = async (req, res, next) => {
   try {
-    const products = await Product.find({}).sort({ createdAt: -1 });
+    const products = await Product.find({})
+      .sort({ createdAt: -1 });
 
     return res.status(200).json({
       success: true,
@@ -38,7 +80,10 @@ const getProducts = async (req, res, next) => {
   }
 };
 
+// ==========================================
 // GET SINGLE PRODUCT
+// ==========================================
+
 const getProductById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -68,7 +113,10 @@ const getProductById = async (req, res, next) => {
   }
 };
 
+// ==========================================
 // CREATE PRODUCT
+// ==========================================
+
 const createProduct = async (req, res, next) => {
   try {
     const {
@@ -101,7 +149,10 @@ const createProduct = async (req, res, next) => {
     // Validate price
     const numericPrice = Number(price);
 
-    if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+    if (
+      !Number.isFinite(numericPrice) ||
+      numericPrice < 0
+    ) {
       return res.status(400).json({
         success: false,
         message: 'Price must be a valid non-negative number.'
@@ -111,7 +162,10 @@ const createProduct = async (req, res, next) => {
     // Validate stock
     const numericStock = Number(stock);
 
-    if (!Number.isInteger(numericStock) || numericStock < 0) {
+    if (
+      !Number.isInteger(numericStock) ||
+      numericStock < 0
+    ) {
       return res.status(400).json({
         success: false,
         message: 'Stock must be a non-negative whole number.'
@@ -144,15 +198,17 @@ const createProduct = async (req, res, next) => {
     }
 
     // Validate product image
-    if (!req.file) {
+    if (!req.file || !req.file.buffer) {
       return res.status(400).json({
         success: false,
         message: 'Product image is required.'
       });
     }
 
-    // Upload image to Cloudinary
-    const result = await cloudinary.uploader.upload(req.file.path);
+    // Upload image buffer directly to Cloudinary
+    const result = await uploadImageToCloudinary(
+      req.file.buffer
+    );
 
     // Create product
     const product = await Product.create({
@@ -176,7 +232,10 @@ const createProduct = async (req, res, next) => {
   }
 };
 
+// ==========================================
 // UPDATE PRODUCT
+// ==========================================
+
 const updateProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -209,7 +268,10 @@ const updateProduct = async (req, res, next) => {
 
     // Update name
     if (name !== undefined) {
-      if (typeof name !== 'string' || !name.trim()) {
+      if (
+        typeof name !== 'string' ||
+        !name.trim()
+      ) {
         return res.status(400).json({
           success: false,
           message: 'Product name cannot be empty.'
@@ -221,7 +283,10 @@ const updateProduct = async (req, res, next) => {
 
     // Update description
     if (description !== undefined) {
-      if (typeof description !== 'string' || !description.trim()) {
+      if (
+        typeof description !== 'string' ||
+        !description.trim()
+      ) {
         return res.status(400).json({
           success: false,
           message: 'Product description cannot be empty.'
@@ -235,7 +300,10 @@ const updateProduct = async (req, res, next) => {
     if (price !== undefined) {
       const numericPrice = Number(price);
 
-      if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+      if (
+        !Number.isFinite(numericPrice) ||
+        numericPrice < 0
+      ) {
         return res.status(400).json({
           success: false,
           message: 'Price must be a valid non-negative number.'
@@ -247,7 +315,10 @@ const updateProduct = async (req, res, next) => {
 
     // Update category
     if (category !== undefined) {
-      if (typeof category !== 'string' || !category.trim()) {
+      if (
+        typeof category !== 'string' ||
+        !category.trim()
+      ) {
         return res.status(400).json({
           success: false,
           message: 'Category cannot be empty.'
@@ -261,7 +332,10 @@ const updateProduct = async (req, res, next) => {
     if (stock !== undefined) {
       const numericStock = Number(stock);
 
-      if (!Number.isInteger(numericStock) || numericStock < 0) {
+      if (
+        !Number.isInteger(numericStock) ||
+        numericStock < 0
+      ) {
         return res.status(400).json({
           success: false,
           message: 'Stock must be a non-negative whole number.'
@@ -271,7 +345,7 @@ const updateProduct = async (req, res, next) => {
       product.stock = numericStock;
     }
 
-    // Update GST Rate
+    // Update GST rate
     if (gstRate !== undefined) {
       const numericGSTRate = validateGSTRate(gstRate);
 
@@ -306,10 +380,22 @@ const updateProduct = async (req, res, next) => {
 
     // Optional image update
     if (req.file) {
-      const result = await cloudinary.uploader.upload(req.file.path);
+      if (!req.file.buffer) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid product image.'
+        });
+      }
+
+      // Upload new image directly from memory
+      const result = await uploadImageToCloudinary(
+        req.file.buffer
+      );
+
       product.imageUrl = result.secure_url;
     }
 
+    // Save updated product
     const updatedProduct = await product.save();
 
     return res.status(200).json({
@@ -322,7 +408,10 @@ const updateProduct = async (req, res, next) => {
   }
 };
 
+// ==========================================
 // DELETE PRODUCT
+// ==========================================
+
 const deleteProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -353,6 +442,10 @@ const deleteProduct = async (req, res, next) => {
     next(error);
   }
 };
+
+// ==========================================
+// EXPORT CONTROLLERS
+// ==========================================
 
 module.exports = {
   getProducts,

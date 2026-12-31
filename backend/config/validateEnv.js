@@ -3,7 +3,6 @@ const validateEnv = () => {
   const requiredVariables = [
     'MONGO_URI',
     'JWT_SECRET',
-    'FRONTEND_URL'
   ];
 
   const missingVariables = requiredVariables.filter(
@@ -11,12 +10,12 @@ const validateEnv = () => {
   );
 
   if (missingVariables.length > 0) {
-    console.error('\n❌ Missing required environment variables:');
-    missingVariables.forEach((key) => console.error(`- ${key}`));
-    process.exit(1);
+    throw new Error(
+      `Missing required environment variables: ${missingVariables.join(', ')}`
+    );
   }
 
-  console.log('✅ Required environment variables validated.');
+  console.log('Required environment variables validated.');
 
   const optionalGroups = {
     Cloudinary: [
@@ -36,19 +35,19 @@ const validateEnv = () => {
 
   for (const [service, variables] of Object.entries(optionalGroups)) {
     const configured = variables.every(
-      (key) => process.env[key] && process.env[key].trim()
+      (key) => process.env[key]?.trim()
     );
 
     const partiallyConfigured = variables.some(
-      (key) => process.env[key] && process.env[key].trim()
+      (key) => process.env[key]?.trim()
     );
 
-    if (partiallyConfigured && !configured) {
-      console.warn(`⚠️ ${service}: Configuration is incomplete.`);
-    } else if (configured) {
-      console.log(`✅ ${service}: Configuration detected.`);
+    if (configured) {
+      console.log(`${service}: Configuration detected.`);
+    } else if (partiallyConfigured) {
+      console.warn(`${service}: Configuration is incomplete.`);
     } else {
-      console.log(`ℹ️ ${service}: Not configured (optional).`);
+      console.log(`${service}: Not configured (optional).`);
     }
   }
 };

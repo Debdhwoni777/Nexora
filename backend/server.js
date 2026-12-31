@@ -2,24 +2,21 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
-const path = require('path');
 
 dotenv.config();
 
-// Environment Validation
 const validateEnv = require('./config/validateEnv');
-validateEnv();
-
-// Database Connection
 const connectDB = require('./config/db');
 
-// Error Middleware
 const {
   notFound,
   errorHandler
 } = require('./middleware/errorMiddleware');
 
 const app = express();
+
+// Validate environment variables
+validateEnv();
 
 // CORS Configuration
 const allowedOrigins = [
@@ -36,63 +33,55 @@ app.use(cors({
 // Body Parser
 app.use(express.json({ limit: '10kb' }));
 
+// Connect to MongoDB before handling API requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Health Check
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'NEXORA API is running.'
+  });
+});
+
 // API Routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/products', require('./routes/productRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/payment', require('./routes/paymentRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
-
-// Billing Routes (Admin Only)
 app.use('/api/billing', require('./routes/billingRoutes'));
-
-// Customer Routes
 app.use('/api/customers', require('./routes/customerRoutes'));
-
-// Invoice Management Routes (Admin Only)
 app.use('/api/invoices', require('./routes/invoiceRoutes'));
 
-// Production Frontend
-if (process.env.NODE_ENV === 'production') {
-  const buildPath = path.join(__dirname, '../frontend/build');
-
-  app.use(express.static(buildPath));
-
-  app.get('/{*splat}', (req, res, next) => {
-    res.sendFile(
-      path.join(buildPath, 'index.html'),
-      (error) => {
-        if (error) next(error);
-      }
-    );
-  });
-} else {
-  // Development Home Route
-  app.get('/', (req, res) => {
-    res.send('Nexora API is running in Development mode.');
-  });
-}
-
-// 404 Not Found Middleware
+// 404 Middleware
 app.use(notFound);
 
 // Centralized Error Handler
 app.use(errorHandler);
 
-// Start Server
-const PORT = process.env.PORT || 5000;
+// Local development server only
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  try {
-    await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`Nexora server running on port ${PORT}`);
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`NEXORA server running on port ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error('Database connection failed:', error.message);
+      process.exitCode = 1;
     });
-  } catch (error) {
-    console.error('Database connection failed. Server not started.');
-    process.exit(1);
-  }
-};
+}
 
-startServer();
+// Export Express app for Vercel
+module.exports = app;

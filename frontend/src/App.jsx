@@ -1,10 +1,10 @@
 
 import React from "react";
+
 import {
-  BrowserRouter as Router,
+  BrowserRouter,
   Routes,
-  Route,
-  Link,
+  Route
 } from "react-router-dom";
 
 // Layout Components
@@ -47,15 +47,11 @@ import InvoiceDetails from "./pages/billing/InvoiceDetails";
 // Developer Page
 import Developer from "./pages/Developer";
 
-// Styles
-import "./styles/notFound.css";
-
+// 404 Component
 import NotFound from "./components/NotFound";
 
-// =====================================
-// 404 PAGE
-// =====================================
-
+// Styles
+import "./styles/notFound.css";
 
 // =====================================
 // MAIN APPLICATION
@@ -63,24 +59,25 @@ import NotFound from "./components/NotFound";
 
 function App() {
   return (
-    <Router
+    <BrowserRouter
       future={{
         v7_startTransition: true,
-        v7_relativeSplatPath: true,
+        v7_relativeSplatPath: true
       }}
     >
-
       <Navbar />
 
       <main className="main-content">
-
         <Routes>
 
           {/* MAIN ROUTES */}
 
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
-          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route
+            path="/product/:id"
+            element={<ProductDetail />}
+          />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
 
@@ -92,25 +89,61 @@ function App() {
 
           {/* CUSTOMER ORDERS */}
 
-          <Route path="/ordersuccess" element={<OrderSuccess />} />
+          <Route
+            path="/ordersuccess"
+            element={<OrderSuccess />}
+          />
+
           <Route path="/orders" element={<Orders />} />
-          <Route path="/orders/:id" element={<OrderDetails />} />
+
+          <Route
+            path="/orders/:id"
+            element={<OrderDetails />}
+          />
 
           {/* INFORMATION */}
 
           <Route path="/about" element={<About />} />
-          <Route path="/disclaimer" element={<Disclaimer />} />
-          <Route path="/return" element={<ReturnPolicy />} />
+          <Route
+            path="/disclaimer"
+            element={<Disclaimer />}
+          />
+          <Route
+            path="/return"
+            element={<ReturnPolicy />}
+          />
 
           {/* ADMIN */}
 
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/add-product" element={<AddProduct />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/edit-product/:id" element={<EditProduct />} />
-          <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-          <Route path="*" element={<NotFound />} />
+          <Route
+            path="/admin"
+            element={<AdminDashboard />}
+          />
+
+          <Route
+            path="/admin/add-product"
+            element={<AddProduct />}
+          />
+
+          <Route
+            path="/admin/products"
+            element={<AdminProducts />}
+          />
+
+          <Route
+            path="/admin/edit-product/:id"
+            element={<EditProduct />}
+          />
+
+          <Route
+            path="/admin/orders"
+            element={<AdminOrders />}
+          />
+
+          <Route
+            path="/admin/users"
+            element={<AdminUsers />}
+          />
 
           {/* BILLING */}
 
@@ -146,7 +179,7 @@ function App() {
             element={<Developer />}
           />
 
-          {/* 404 */}
+          {/* 404 - KEEP THIS LAST */}
 
           <Route
             path="*"
@@ -154,12 +187,11 @@ function App() {
           />
 
         </Routes>
-
       </main>
 
       <Footer />
 
-    </Router>
+    </BrowserRouter>
   );
 }
 

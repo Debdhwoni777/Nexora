@@ -1,5 +1,11 @@
 
-import React, { useContext, useEffect, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useState
+} from 'react';
+
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import '../../styles/billing.css';
@@ -14,12 +20,17 @@ const InvoiceList = () => {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
 
-  const fetchInvoices = async () => {
+  // FETCH INVOICES
+  const fetchInvoices = useCallback(async () => {
+    if (!user?.token) return;
+
     try {
       setLoading(true);
       setError('');
 
-      const params = new URLSearchParams({ limit: '100' });
+      const params = new URLSearchParams({
+        limit: '100'
+      });
 
       if (search.trim()) {
         params.set('search', search.trim());
@@ -41,17 +52,26 @@ const InvoiceList = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Failed to load invoices');
+        throw new Error(
+          data.message || 'Failed to load invoices'
+        );
       }
 
-      setInvoices(data.invoices || []);
+      setInvoices(
+        Array.isArray(data.invoices)
+          ? data.invoices
+          : []
+      );
     } catch (err) {
-      setError(err.message);
+      setError(
+        err.message || 'Something went wrong while loading invoices.'
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.token, search, status]);
 
+  // ADMIN AUTHENTICATION AND FETCH
   useEffect(() => {
     if (!user || user.role !== 'admin') {
       navigate('/login');
@@ -59,10 +79,13 @@ const InvoiceList = () => {
     }
 
     fetchInvoices();
-  }, [user, navigate, search, status]);
+  }, [user, navigate, fetchInvoices]);
 
+  // CANCEL INVOICE
   const cancelInvoice = async (invoiceId) => {
-    const reason = window.prompt('Enter cancellation reason:');
+    const reason = window.prompt(
+      'Enter cancellation reason:'
+    );
 
     if (!reason || !reason.trim()) return;
 
@@ -86,16 +109,22 @@ const InvoiceList = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Cancellation failed');
+        throw new Error(
+          data.message || 'Cancellation failed'
+        );
       }
 
       await fetchInvoices();
     } catch (err) {
-      setError(err.message);
+      setError(
+        err.message || 'Failed to cancel invoice.'
+      );
     }
   };
 
-  if (!user || user.role !== 'admin') return null;
+  if (!user || user.role !== 'admin') {
+    return null;
+  }
 
   return (
     <div className="billing-container">
@@ -108,8 +137,11 @@ const InvoiceList = () => {
         </div>
 
         <button
+          type="button"
           className="billing-btn"
-          onClick={() => navigate('/admin/billing/pos')}
+          onClick={() =>
+            navigate('/admin/billing/pos')
+          }
         >
           + Create Invoice
         </button>
@@ -122,13 +154,17 @@ const InvoiceList = () => {
           className="pos-input"
           placeholder="Search invoice number..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) =>
+            setSearch(e.target.value)
+          }
         />
 
         <select
           className="pos-input"
           value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          onChange={(e) =>
+            setStatus(e.target.value)
+          }
         >
           <option value="">All Invoices</option>
           <option value="issued">Issued</option>
@@ -187,38 +223,55 @@ const InvoiceList = () => {
                     </button>
                   </td>
 
+                  {/* CUSTOMER */}
                   <td>
                     {invoice.customerSnapshot?.name ||
                       invoice.customer?.name ||
                       'N/A'}
                   </td>
 
+                  {/* DATE */}
                   <td>
-                    {new Date(invoice.createdAt).toLocaleDateString('en-IN')}
+                    {invoice.createdAt
+                      ? new Date(
+                          invoice.createdAt
+                        ).toLocaleDateString('en-IN')
+                      : 'N/A'}
                   </td>
 
+                  {/* TOTAL */}
                   <td>
-                    ₹{Number(invoice.grandTotal || 0).toFixed(2)}
+                    ₹
+                    {Number(
+                      invoice.grandTotal || 0
+                    ).toFixed(2)}
                   </td>
 
+                  {/* PAYMENT STATUS */}
                   <td>
-                    {invoice.paymentStatus}
+                    {invoice.paymentStatus || 'N/A'}
                   </td>
 
+                  {/* INVOICE STATUS */}
                   <td>
                     <span
-                      className={`invoice-status ${invoice.invoiceStatus}`}
+                      className={`invoice-status ${
+                        invoice.invoiceStatus
+                      }`}
                     >
                       {invoice.invoiceStatus}
                     </span>
                   </td>
 
+                  {/* ACTION */}
                   <td>
                     {invoice.invoiceStatus === 'issued' ? (
                       <button
                         type="button"
                         className="invoice-cancel-btn"
-                        onClick={() => cancelInvoice(invoice._id)}
+                        onClick={() =>
+                          cancelInvoice(invoice._id)
+                        }
                       >
                         Cancel
                       </button>
